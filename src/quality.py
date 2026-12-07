@@ -43,7 +43,7 @@ def check_quality(df: pd.DataFrame) -> dict:
     # Q1: идентификатор не пуст и уникален (блокирующее)
     checks.append(_check(
         "Q1", "ID не пуст и уникален в порции",
-        df[ID_COL].isna().sum() + df[ID_COL].duplicated().sum(),
+        df[ID_COL].isna().sum() + df[ID_COL].duplicated().sum() if ID_COL in df else 0,
         "порция не обрабатывается", True))
 
     # Q2: набор столбцов, типы и отсутствие пропусков (блокирующее)
@@ -55,6 +55,9 @@ def check_quality(df: pd.DataFrame) -> dict:
     checks.append(_check(
         "Q2", "набор столбцов, числовые типы и отсутствие пропусков",
         violations, "порция не обрабатывается", True))
+
+    # Столбцы с неверным типом уже зафиксированы в Q2.
+    df = df.drop(columns=not_numeric)
 
     # Q3–Q4, Q7–Q8: недопустимые значения - запись исключается
     checks.append(_check(
@@ -88,7 +91,7 @@ def check_quality(df: pd.DataFrame) -> dict:
     feature_cols = [c for c in SCHEMA_COLS if c in df.columns]
     checks.append(_check(
         "Q9", "нет полных дубликатов строк (без ID)",
-        int(df.duplicated(subset=feature_cols).sum()),
+        int(df.duplicated(subset=feature_cols).sum()) if feature_cols else 0,
         "дубликаты удаляются", False))
 
     # доля записей, затронутых исключением и дубликатами (Q10, предупреждающее)

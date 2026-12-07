@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="c4_context" name="C4. Контекст системы скоринга">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1300" pageHeight="520" grid="1" gridSize="10" arrows="1" connect="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4. Контекст системы скоринга" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="analyst" value="&lt;b&gt;Кредитный аналитик&lt;/b&gt;&lt;br&gt;[Человек]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="35" y="95" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="bank" value="&lt;b&gt;Выгрузка банка&lt;/b&gt;&lt;br&gt;[Внешний источник данных]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="460" y="95" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="systems" value="&lt;b&gt;Банковские системы&lt;/b&gt;&lt;br&gt;[Потребитель скоринга]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="885" y="95" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="system" value="&lt;b&gt;Система скоринга дефолта заёмщиков&lt;/b&gt;&lt;br&gt;Приём и проверка порций, признаки, предсказания, ключевые показатели" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3eef9;strokeColor=#2475d8;strokeWidth=2;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="35" y="355" width="1220" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-analyst" value="Просмотр показателей&lt;br&gt;и загрузка порции" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="analyst" target="system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-bank" value="Ежемесячная CSV-порция&lt;br&gt;из 3 000 записей" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="bank" target="system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-systems" value="Запрос скоринга&lt;br&gt;по клиенту" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="systems" target="system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

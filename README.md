@@ -24,7 +24,7 @@ UCI Machine Learning Repository, DOI [10.24432/C55S3H](https://doi.org/10.24432/
 | `data/raw/credit_default.csv` | 30 000 | исходный набор, не изменяется |
 | `data/initial.csv` | 18 000 (60 %) | исходная часть: EDA, обучение, оценка |
 | `data/incoming/batch_01.csv … batch_04.csv` | по 3 000 | порции «новых» данных |
-| `data/incoming/batch_05.csv` | 3 000 | стресс-порция: имитация дрейфа для демонстрации мониторинга (`src/make_stress_batch.py`, ПР4) |
+  | `data/incoming/batch_05.csv` | 3 000 | стресс-порция: имитация дрейфа для демонстрации мониторинга (`src/make_stress_batch.py`, ПР4) |
 | `data/demo/bad_batch.csv` | 300 | испорченная порция для демонстрации проверок качества (`src/make_bad_batch.py`) |
 | `data/train.csv` | 14 388 | обучающая выборка (80 % исходной части без дубликатов) |
 | `data/test.csv` | 3 598 | отложенная тестовая выборка (20 %), используется только в ПР4 |
@@ -54,7 +54,7 @@ UCI Machine Learning Repository, DOI [10.24432/C55S3H](https://doi.org/10.24432/
 │   ├── monitoring.py        ПР4/ПР5: PSI и правила мониторинга
 │   ├── make_bad_batch.py    ПР4: испорченная порция для проверки Q1–Q10
 │   ├── make_stress_batch.py ПР4: стресс-порция batch_05 (имитация дрейфа)
-│   ├── storage.py           ПР5: хранилище SQLite (4 таблицы)
+│   ├── storage.py           ПР5: хранилище SQLite
 │   ├── process_batch.py     ПР5: сценарий обновления одной командой
 │   ├── retrain.py           ПР5: переобучение, замена и откат версий
 │   └── api_benchmark.py     ПР5: замер времени ответа API (N-02)
@@ -95,12 +95,37 @@ python -m pip install -r requirements.txt
 | ПР4. Демонстрационные порции | `python src/make_bad_batch.py` и `python src/make_stress_batch.py` | `data/demo/bad_batch.csv`, `data/incoming/batch_05.csv` |
 | ПР4. Оценка и валидация (≈ 1 мин) | `python src/evaluate.py` | `reports/pr4/` (протокол, метрики, срезы, важность, PSI, паспорт) |
 | ПР5. Обработка порции | `python src/process_batch.py data/incoming/batch_01.csv` | записи в `data/credit_system.db`, JSON-сводка |
-| ПР5. Панель показателей | `streamlit run app/dashboard.py` |  |
-| ПР5. Программный интерфейс | `uvicorn app.api:app --port 8000` |  |
+| ПР5. Панель показателей | `streamlit run app/dashboard.py` | панель на http://localhost:8501 |
+| ПР5. Программный интерфейс | `uvicorn app.api:app --port 8000` | API на http://localhost:8000/docs |
 | ПР5. Переобучение / откат | `python src/retrain.py` (`--rollback v1`) | `models/model_v2.joblib`, `current.json` |
 | ПР5. Замер времени API | `python src/api_benchmark.py` | `reports/pr5/api_timing.json` |
 | ПР5. Диаграммы | `python src/make_diagrams.py` | `diagrams/pr5/` (draw.io + PNG) |
-| Тесты | `python -m pytest tests` | 4 теста пайплайна признаков и 5 тестов API |
+| Тесты | `python -m pytest tests` | тесты пайплайна, API, хранилища и отката |
+
+### Воспроизведение ПР5
+
+В чистой копии переключите модель на v1 до обработки порций из отчёта.
+Команды для PowerShell:
+
+~~~powershell
+python src/retrain.py --rollback v1
+python src/process_batch.py data/demo/bad_batch.csv
+1..5 | ForEach-Object {
+    python src/process_batch.py ("data/incoming/batch_{0:00}.csv" -f $_)
+}
+python src/retrain.py
+~~~
+
+Стресс-порция `batch_05` даёт три предупреждения. Переобучение сравнивает
+v1 и v2 на контрольных 30 % стресс-порции. Действующая v1 переоценивает
+долю дефолтов на 2,7 п. п., после замены расхождение составляет −0,3 п. п.
+Если FastAPI уже запущен, перезапустите его после смены версии.
+
+В основной ветке снимок успешной обработки включает `raw_data`,
+`batch_features`, `predictions` и `metrics_history`. При повторной
+обработке той же порции снимок заменяется целиком. В `runs` сохраняется
+каждая попытка, а в `quality_reports` — полный отчёт Q1–Q10 по её `run_id`,
+включая отклонённые порции. Новые таблицы создаются при обработке порции.
 
 ## Воспроизводимость
 
@@ -117,7 +142,7 @@ python -m pip install -r requirements.txt
   | `data/incoming/batch_02.csv` | `c02a558081da1254dd416d50ae549623` |
   | `data/incoming/batch_03.csv` | `9792bfbc5f22aeb5372fbec4c35429e2` |
   | `data/incoming/batch_04.csv` | `a715266e124f89c7b81255d362540495` |
-| `data/incoming/batch_05.csv` (создается скриптом) | `30326c7211119c68fc2f90b5ecfd8c12` |
+  | `data/incoming/batch_05.csv` (создается скриптом) | `30326c7211119c68fc2f90b5ecfd8c12` |
   | `data/train.csv` | `cfef5da3102c7430fced013df0e5180b` |
   | `data/test.csv` | `18f139aaf554afd60781147ce2cbb9ad` |
 
@@ -136,3 +161,16 @@ python -m pip install -r requirements.txt
 хранилища не позволял получить данные при клонировании), скрипты разбиения и
 EDA перенесены в `src/split_batches.py` и `src/eda.py` с сохранением
 результатов.
+
+Чтобы повторить историческую ПР2, в чистой копии сохраните файл
+`data/raw/credit_default.csv` из `main`, переключитесь на тег `pr2` и положите
+CSV по тому же пути. Контрольная сумма исходного файла указана выше.
+Установите зависимости из `requirements.txt`, затем выполните
+`python src/data/split.py` и `python src/eda/eda_initial.py`.
+Редактируемые схемы, восстановленные по иллюстрациям отчёта ПР2, лежат
+в `diagrams/pr2/` основной ветки.
+
+В ПР4 значения `expected_cost_star` и `expected_cost_050` в
+`reports/pr4/threshold.json` указаны в NT$. Порог 0,25 выбран перебором
+на тестовой выборке. Полнота и снижение расчётных потерь при этом пороге
+описывают ту же выборку.

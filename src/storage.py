@@ -1,25 +1,27 @@
 """ПР5. Хранилище системы: база данных SQLite data/credit_system.db.
 
-Четыре группы данных (пособие, п. 5.2.2):
+Группы данных (пособие, п. 5.2.2):
   raw_data         - принятые записи порций (очищенные);
+  batch_features   - рассчитанные признаки принятых записей;
+  quality_reports  - результаты всех проверок для каждого запуска;
   predictions      - вероятности дефолта и метки зоны риска с версией модели;
   metrics_history  - история ключевых показателей: одна запись на порцию
                     и показатель (доля зоны риска, ожидаемые потери, PSI...);
   runs             - журнал запусков (порция, статус, записи, версия модели,
                     длительность, сообщение).
 
-Идемпотентность обеспечивается первичными ключами (порция + клиент,
-порция + показатель) и командой INSERT OR REPLACE: повторная обработка той
-же порции перезаписывает результаты, не создавая дубликатов.
+При успешном повторном запуске снимок порции заменяется целиком.
+Журнал и отчёты качества сохраняют историю попыток.
 """
 
+import json
 import sqlite3
 from pathlib import Path
 
 import pandas as pd
 
 from config import ID_COL, TARGET
-from features import BILL_COLS, PAY_AMT_COLS, PAY_COLS, RAW_FEATURES
+from features import NEW_FEATURES, PAY_COLS, RAW_FEATURES
 
 RAW_COLS = [ID_COL] + RAW_FEATURES + [TARGET]
 
@@ -48,20 +50,36 @@ def init_db(con: sqlite3.Connection) -> None:
         run_id INTEGER PRIMARY KEY AUTOINCREMENT, batch TEXT, started_at TEXT,
         status TEXT, rows INTEGER, duration_s REAL, model_version TEXT,
         message TEXT);
+    CREATE TABLE IF NOT EXISTS batch_features (
+        batch TEXT, {ID_COL} INTEGER,
+        {', '.join(f'{name} REAL' for name in NEW_FEATURES)},
+        PRIMARY KEY (batch, {ID_COL}));
+    CREATE TABLE IF NOT EXISTS quality_reports (
+        run_id INTEGER PRIMARY KEY REFERENCES runs(run_id), report_json TEXT NOT NULL);
     """)
-    con.commit()
+
+
+def clear_batch_snapshot(con, batch: str) -> None:
+    for table in ("raw_data", "batch_features", "predictions", "metrics_history"):
+        con.execute(f"DELETE FROM {table} WHERE batch = ?", (batch,))
+
+
+def save_features(con, df: pd.DataFrame, batch: str) -> None:
+    columns = [ID_COL] + NEW_FEATURES
+    placeholders = ", ".join("?" * (len(columns) + 1))
+    con.executemany(
+        f"INSERT INTO batch_features (batch, {', '.join(columns)}) VALUES ({placeholders})",
+        ((batch, *row) for row in df[columns].itertuples(index=False, name=None)))
 
 
 def save_raw(con, df: pd.DataFrame, batch: str) -> None:
     """Принятые записи порции (перезапись без дубликатов)."""
-    data = df.copy()
-    data.insert(0, "batch", batch)
+    data = df.reindex(columns=RAW_COLS).assign(batch=batch)
     placeholders = ", ".join("?" * (len(RAW_COLS) + 1))
     con.executemany(
         f"INSERT OR REPLACE INTO raw_data (batch, {', '.join(RAW_COLS)}) "
         f"VALUES ({placeholders})",
         data[["batch"] + RAW_COLS].itertuples(index=False, name=None))
-    con.commit()
 
 
 def save_predictions(con, batch: str, ids, proba, at_risk, version: str) -> None:
@@ -70,7 +88,6 @@ def save_predictions(con, batch: str, ids, proba, at_risk, version: str) -> None
         "(batch, ID, probability, at_risk, model_version) VALUES (?, ?, ?, ?, ?)",
         [(batch, int(i), float(p), int(a), version)
          for i, p, a in zip(ids, proba, at_risk)])
-    con.commit()
 
 
 def save_metrics(con, batch: str, metrics: dict, processed_at: str) -> None:
@@ -78,16 +95,16 @@ def save_metrics(con, batch: str, metrics: dict, processed_at: str) -> None:
         "INSERT OR REPLACE INTO metrics_history "
         "(batch, processed_at, metric, value) VALUES (?, ?, ?, ?)",
         [(batch, processed_at, k, float(v)) for k, v in metrics.items()])
-    con.commit()
 
 
 def log_run(con, batch: str, started_at: str, status: str, rows: int,
-            duration_s: float, version: str, message: str) -> int:
+            duration_s: float, version: str, message: str, quality_report: dict) -> int:
     cur = con.execute(
         "INSERT INTO runs (batch, started_at, status, rows, duration_s, "
         "model_version, message) VALUES (?, ?, ?, ?, ?, ?, ?)",
         (batch, started_at, status, rows, duration_s, version, message))
-    con.commit()
+    con.execute("INSERT INTO quality_reports (run_id, report_json) VALUES (?, ?)",
+                (cur.lastrowid, json.dumps(quality_report, ensure_ascii=False)))
     return cur.lastrowid
 
 

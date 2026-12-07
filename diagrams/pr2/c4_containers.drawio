@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="c4_containers" name="C4. Контейнеры системы скоринга">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1300" pageHeight="820" grid="1" gridSize="10" arrows="1" connect="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4. Контейнеры системы скоринга" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Граница системы скоринга" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#a8aaa4;dashed=1;verticalAlign=bottom;align=left;spacing=9;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="25" y="170" width="1250" height="625" as="geometry" />
+        </mxCell>
+        <mxCell id="bank" value="Выгрузка банка" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="65" y="78" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="external" value="Банковские системы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="485" y="78" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="analyst" value="Кредитный аналитик" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="905" y="78" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="receive" value="&lt;b&gt;Приём данных&lt;/b&gt;&lt;br&gt;Загрузка порции&lt;br&gt;Python, pandas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="65" y="245" width="320" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;API скоринга&lt;/b&gt;&lt;br&gt;Предсказание по запросу&lt;br&gt;Веб-сервис, план" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="485" y="245" width="320" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard" value="&lt;b&gt;Панель показателей&lt;/b&gt;&lt;br&gt;Значения и динамика&lt;br&gt;Веб-приложение, план" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="905" y="245" width="320" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare" value="&lt;b&gt;Подготовка данных&lt;/b&gt;&lt;br&gt;Проверка и признаки&lt;br&gt;Python, pandas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="65" y="460" width="320" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="ml" value="&lt;b&gt;ML-модуль&lt;/b&gt;&lt;br&gt;Обучение и предсказание&lt;br&gt;scikit-learn, joblib" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3eef9;strokeColor=#2475d8;strokeWidth=2;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="485" y="460" width="320" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" value="&lt;b&gt;Расчёт показателей&lt;/b&gt;&lt;br&gt;Ключевые показатели&lt;br&gt;Python, pandas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="905" y="460" width="320" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="&lt;b&gt;Хранилище&lt;/b&gt;&lt;br&gt;Git и DVC. Данные, признаки, модели и отчёты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="65" y="650" width="1160" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="CSV-порция" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="bank" target="receive">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Запрос клиента" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="external" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Просмотр показателей" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="analyst" target="dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Таблица данных" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="receive" target="prepare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Признаки" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="prepare" target="ml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Вероятность" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="ml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Прогноз" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ml" target="metrics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Показатели" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#888b80;fontSize=16;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="metrics" target="dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

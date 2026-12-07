@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="uml_use_case" name="UML. Варианты использования">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1300" pageHeight="770" grid="1" gridSize="10" arrows="1" connect="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UML. Варианты использования" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Система скоринга" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#a8aaa4;dashed=1;verticalAlign=bottom;align=left;spacing=9;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="410" y="90" width="520" height="655" as="geometry" />
+        </mxCell>
+        <mxCell id="analyst" value="Кредитный аналитик" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="145" y="150" width="60" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="engineer" value="Инженер данных" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="145" y="440" width="60" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="bank" value="Банковская система" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="598" width="60" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="use-0" value="Смотреть ключевые показатели" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="447" y="120" width="450" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="html=1;endArrow=none;strokeColor=#888b80;" edge="1" parent="1" source="analyst" target="use-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use-1" value="Смотреть отчёт о качестве данных" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="447" y="216" width="450" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="html=1;endArrow=none;strokeColor=#888b80;" edge="1" parent="1" source="analyst" target="use-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use-2" value="Загружать новую порцию" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e3eef9;strokeColor=#2475d8;strokeWidth=2;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="447" y="312" width="450" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="html=1;endArrow=none;strokeColor=#888b80;" edge="1" parent="1" source="engineer" target="use-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use-3" value="Запускать пайплайн обработки" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="447" y="408" width="450" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="html=1;endArrow=none;strokeColor=#888b80;" edge="1" parent="1" source="engineer" target="use-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use-4" value="Переобучать модель" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="447" y="504" width="450" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="html=1;endArrow=none;strokeColor=#888b80;" edge="1" parent="1" source="engineer" target="use-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use-5" value="Запрашивать вероятность дефолта" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="447" y="600" width="450" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="html=1;endArrow=none;strokeColor=#888b80;" edge="1" parent="1" source="bank" target="use-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

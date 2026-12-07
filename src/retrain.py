@@ -74,7 +74,9 @@ def rollback(version: str) -> None:
         sys.exit(f"версия {version} не найдена: {model_file}")
     cur = json.loads(CURRENT_MODEL.read_text(encoding="utf-8"))
     old = cur["version"]
-    cur["version"] = version
+    cur.update(version=version, model_file=model_file.name)
+    if version != old:
+        cur["previous"] = old
     CURRENT_MODEL.write_text(json.dumps(cur, ensure_ascii=False, indent=2),
                              encoding="utf-8")
     print(f"Указатель current.json восстановлен на версию {version} (действовала "

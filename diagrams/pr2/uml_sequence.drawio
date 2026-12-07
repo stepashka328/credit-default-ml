@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="uml_sequence" name="UML. Последовательность обработки новой порции">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1340" pageHeight="930" grid="1" gridSize="10" arrows="1" connect="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UML. Последовательность обработки новой порции" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="role-0" value="&lt;b&gt;Инженер&lt;br&gt;данных&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-0" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="122" y="155" as="sourcePoint" />
+            <mxPoint x="122" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-1" value="&lt;b&gt;Приём&lt;br&gt;данных&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="225" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-1" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="307" y="155" as="sourcePoint" />
+            <mxPoint x="307" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-2" value="&lt;b&gt;Контроль&lt;br&gt;качества&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3eef9;strokeColor=#2475d8;strokeWidth=2;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="410" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-2" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="492" y="155" as="sourcePoint" />
+            <mxPoint x="492" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-3" value="&lt;b&gt;Подготовка&lt;br&gt;признаков&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="595" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-3" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="677" y="155" as="sourcePoint" />
+            <mxPoint x="677" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-4" value="&lt;b&gt;ML-модуль&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="780" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-4" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="862" y="155" as="sourcePoint" />
+            <mxPoint x="862" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-5" value="&lt;b&gt;Расчёт&lt;br&gt;показателей&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="965" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-5" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1047" y="155" as="sourcePoint" />
+            <mxPoint x="1047" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="role-6" value="&lt;b&gt;Панель&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="75" width="165" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="line-6" value="" style="endArrow=none;dashed=1;strokeColor=#a8aaa4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1232" y="155" as="sourcePoint" />
+            <mxPoint x="1232" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-0" value="Запуск порции" style="html=1;endArrow=block;fontSize=16;verticalAlign=bottom;labelBackgroundColor=#ffffff;strokeColor=#888b80;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="122" y="255" as="sourcePoint" />
+            <mxPoint x="307" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-1" value="Исходная таблица" style="html=1;endArrow=block;fontSize=16;verticalAlign=bottom;labelBackgroundColor=#ffffff;strokeColor=#888b80;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="307" y="365" as="sourcePoint" />
+            <mxPoint x="492" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-2" value="Очищенные данные" style="html=1;endArrow=block;fontSize=16;verticalAlign=bottom;labelBackgroundColor=#ffffff;strokeColor=#888b80;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="492" y="475" as="sourcePoint" />
+            <mxPoint x="677" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-3" value="Таблица признаков" style="html=1;endArrow=block;fontSize=16;verticalAlign=bottom;labelBackgroundColor=#ffffff;strokeColor=#888b80;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="677" y="585" as="sourcePoint" />
+            <mxPoint x="862" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-4" value="Вероятности дефолта" style="html=1;endArrow=block;fontSize=16;verticalAlign=bottom;labelBackgroundColor=#ffffff;strokeColor=#888b80;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="862" y="695" as="sourcePoint" />
+            <mxPoint x="1047" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-5" value="Показатели порции" style="html=1;endArrow=block;fontSize=16;verticalAlign=bottom;labelBackgroundColor=#ffffff;strokeColor=#888b80;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1047" y="805" as="sourcePoint" />
+            <mxPoint x="1232" y="805" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rejected" value="При отказе порция не обрабатывается" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="465" y="508" width="300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="Панель показывает значения и динамику" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#a8aaa4;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="846" y="842" width="414" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
